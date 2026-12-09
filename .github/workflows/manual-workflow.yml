@@ -1,0 +1,19 @@
+name: Manual Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  first_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: First step
+        run: echo "First Job"
+
+  second_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Second step
+        run: echo "Second Job"

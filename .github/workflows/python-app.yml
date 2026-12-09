@@ -4,6 +4,7 @@ name: Python application
 on:
   push:
     branches: ["main"]
+
   pull_request:
     branches: ["main"]
 
@@ -40,5 +41,5 @@ jobs:
         run: python -m pytest testing/5lab/test_app.py -v
 
       - name: Send greeting
-        run: echo "Hello ${{ github.event.inputs.name }}"
-        if: github.event.inputs.name != 'Executer'
+        if: github.event_name == 'workflow_dispatch' && inputs.name != 'Executer'
+        run: echo "Hello ${{ inputs.name }}"
