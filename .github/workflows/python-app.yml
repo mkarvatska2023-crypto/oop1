@@ -3,10 +3,17 @@ name: Python application
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
+
   workflow_dispatch:
+    inputs:
+      name:
+        description: "Enter your name"
+        required: true
+        default: "Executer"
+        type: string
 
 jobs:
   build:
@@ -31,3 +38,7 @@ jobs:
 
       - name: Run tests
         run: python -m pytest testing/5lab/test_app.py -v
+
+      - name: Send greeting
+        run: echo "Hello ${{ github.event.inputs.name }}"
+        if: github.event.inputs.name != 'Executer'
